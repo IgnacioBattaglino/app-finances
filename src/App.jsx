@@ -9,7 +9,6 @@ import Dashboard from './pages/Dashboard.jsx'
 import Movements from './pages/Movements.jsx'
 import Portfolio from './pages/Portfolio.jsx'
 import AssetDetail from './pages/AssetDetail.jsx'
-import Goal from './pages/Goal.jsx'
 import Debts from './pages/Debts.jsx'
 import Commitments from './pages/Commitments.jsx'
 import CommitmentDetail from './pages/CommitmentDetail.jsx'
@@ -76,7 +75,6 @@ function App() {
           <Route path="/inversiones/:assetId" element={<AssetDetail />} />
           <Route path="/inversiones/grupos" element={<AssetTypes />} />
           <Route path="/inversiones/grupos/:assetTypeId" element={<AssetTypeDetail />} />
-          <Route path="/objetivo" element={<Goal />} />
           {/* Compromisos: lo que ya está comprometido y todavía no se pagó.
               Deudas dejó de colgar de Mi plata y vive acá adentro. */}
           <Route path="/compromisos" element={<Commitments />} />
