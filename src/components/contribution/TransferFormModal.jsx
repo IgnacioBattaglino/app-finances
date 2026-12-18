@@ -3,7 +3,7 @@ import { createTransfer } from '../../lib/contributions.js'
 import { withdrawalExceedsValue } from '../../lib/portfolio.js'
 import { resolveAssetPrices } from '../../lib/portfolioPrices.js'
 import { todayISO, formatUSD, toDecimalInput } from '../../lib/format.js'
-import { round } from '../../lib/money.js'
+import { round, parseAmount } from '../../lib/money.js'
 import FormSheet from '../FormSheet.jsx'
 import CollapsedDateField from '../form/CollapsedDateField.jsx'
 import FormError from '../form/FormError.jsx'
@@ -22,7 +22,7 @@ function unitPriceOf(asset, ...priceMaps) {
 // Cantidad derivada de un monto, ya lista para escribir en un input (coma
 // decimal, sin separador de miles).
 function quantityFromAmount(amountRaw, unitPrice) {
-  const a = Number(String(amountRaw).replace(',', '.'))
+  const a = parseAmount(amountRaw)
   return unitPrice && a > 0 ? toDecimalInput(round(a / unitPrice, 8)) : ''
 }
 

@@ -11,7 +11,7 @@ import {
 import { withdrawalExceedsValue, heldQuantity } from '../lib/portfolio.js'
 import { retroactiveReconciliation } from '../lib/liquid.js'
 import { todayISO, formatUSD, formatARS, formatQuantity, formatDayYear, toDecimalInput } from '../lib/format.js'
-import { round } from '../lib/money.js'
+import { round, parseAmount } from '../lib/money.js'
 import FormSheet from './FormSheet.jsx'
 import LiquidModal from './LiquidModal.jsx'
 import BinaryChoice from './form/BinaryChoice.jsx'
@@ -281,9 +281,9 @@ function ContributionFormModal({
   const linkedMode = !editing && isLive && unitPrice != null
 
   const finalAmountUsd = editing
-    ? Number(String(amountUsd).replace(',', '.'))
+    ? parseAmount(amountUsd)
     : linkedMode
-      ? Number(String(amountUsd).replace(',', '.'))
+      ? parseAmount(amountUsd)
       : nonLiveAmountUsd
   const finalQuantity = Number(String(quantity).replace(',', '.'))
   const affectsLiquid = origin === 'liquid'

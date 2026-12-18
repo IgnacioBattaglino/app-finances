@@ -3,7 +3,7 @@ import { createWithdrawal } from '../../lib/contributions.js'
 import { archiveAsset } from '../../lib/assets.js'
 import { decomposeWithdrawal, heldQuantity } from '../../lib/portfolio.js'
 import { todayISO, formatUSD, toDecimalInput } from '../../lib/format.js'
-import { round } from '../../lib/money.js'
+import { round, parseAmount } from '../../lib/money.js'
 import FormSheet from '../FormSheet.jsx'
 import BinaryChoice from '../form/BinaryChoice.jsx'
 import CollapsedDateField from '../form/CollapsedDateField.jsx'
@@ -72,7 +72,7 @@ function LiquidatePositionModal({
 
   if (!open || !asset) return null
 
-  const amountValue = Number(amount.replace(',', '.'))
+  const amountValue = parseAmount(amount)
   const quantityValue = Number(quantity.replace(',', '.'))
   const contributedBefore = valuation?.contributed ?? 0
   const { realizedGain } =

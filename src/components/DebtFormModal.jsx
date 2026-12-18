@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { saveDebt, deleteDebt } from '../lib/debts.js'
 import { todayISO, toDecimalInput } from '../lib/format.js'
 import FormSheet from './FormSheet.jsx'
+import { parseAmount } from '../lib/money.js'
 import CollapsedDateField from './form/CollapsedDateField.jsx'
 import FormError from './form/FormError.jsx'
 import MissingHint from './form/MissingHint.jsx'
@@ -44,12 +45,12 @@ function DebtFormModal({ open, initial, accounts = [], defaultAccountId, onAccou
 
   if (!open) return null
 
-  const amountValue = Number(amount.replace(',', '.'))
+  const amountValue = parseAmount(amount)
   const missing = []
   if (!creditor.trim()) missing.push('a quién le debés')
   if (!(amountValue > 0)) missing.push('monto')
   if (!startDate) missing.push('fecha')
-  const inflowValue = Number(inflowAmount.replace(',', '.'))
+  const inflowValue = parseAmount(inflowAmount)
   if (withInflow && !inflowAccountId) missing.push('a qué cuenta entró')
   if (withInflow && !(inflowValue > 0)) missing.push('cuánto entró')
   const valid = missing.length === 0

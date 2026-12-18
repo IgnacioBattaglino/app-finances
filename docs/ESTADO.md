@@ -2,7 +2,7 @@
 
 Una página. Cada línea lleva su fecha. **Quien termina una sesión de trabajo actualiza este archivo antes de proponer un commit** (regla en `CLAUDE.md`).
 
-Última actualización: 2026-12-18. **A dónde vamos: `docs/ROADMAP.md`; cómo se ejecuta: `docs/protocolo-agentes.md`.**
+Última actualización: 2026-12-18 (auditoría de la web: montos con punto de miles y pantalla Objetivo sin uso, arreglados en la rama `claude/project-thread-twzex5`). **A dónde vamos: `docs/ROADMAP.md`; cómo se ejecuta: `docs/protocolo-agentes.md`.**
 
 ## Repo y CI
 - Rama `claude/project-thread-5ul5zf`: migración 0065 (sin aplicar), `getInstruments` paginado y correcciones de docs; pendiente de merge. — 2026-12-18
@@ -65,6 +65,9 @@ Pendientes de decisión de Nacho:
 - Pago parcial o mínimo del resumen; percepción de consumos en dólares; si «Deudas» deja de ser un «mundo» propio en `PRODUCT.md`.
 - Capa 2 (a definir): renglón Deudas en el Resumen; fecha del último conteo de cada cuenta; fecha de compra de cada compra con tarjeta; porcentaje del límite de la tarjeta.
 - Verificaciones: `docs/producto/verificaciones-2026-10.md`, sección 2026-10-20. Notas de diseño: `docs/producto/para-diseno.md`.
+
+## Anotado para la app nueva (no se hace en la web)
+- Auditoría de la web, 2026-12-18: «Olvidé mi contraseña» en el login, Inicio sin ruido de inversiones para quien no invierte, estadísticas de gasto tocables y con comparación por categoría, atajos de categorías frecuentes, buscador en Movimientos, primer uso guiado, menos jerga (conteo, MEP, ajuste de saldo), nombre de la marca (dice «finanzas»), service worker.
 
 ## Próximo paso
 La fase 0 de `docs/ROADMAP.md`: aplicar 0062–0064, recorrer lo que dependía de ellas, revisar ADR-032 y mergear `feat/ios-app`. — 2026-12-18
