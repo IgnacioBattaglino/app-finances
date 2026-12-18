@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getMepRate } from '../../lib/prices.js'
 import { formatARS, formatUSD, toDecimalInput } from '../../lib/format.js'
-import { round } from '../../lib/money.js'
+import { round, parseAmount } from '../../lib/money.js'
 import BinaryChoice from '../form/BinaryChoice.jsx'
 
 // ---------------------------------------------------------------------------
@@ -14,7 +14,7 @@ import BinaryChoice from '../form/BinaryChoice.jsx'
 // Un input decimal de la app puede traer coma o punto, y vacío es "todavía
 // nada", no cero. Devuelve el número solo si es un monto usable (> 0).
 export function parseAmountInput(raw) {
-  const n = Number(String(raw ?? '').replace(',', '.'))
+  const n = parseAmount(raw)
   return Number.isFinite(n) && n > 0 ? n : null
 }
 

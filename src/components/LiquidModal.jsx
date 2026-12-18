@@ -3,6 +3,7 @@ import { computeCurrentLiquid, reconcile, rowMovement, planReconciliation } from
 import { formatByCurrency, todayISO, formatDayYear } from '../lib/format.js'
 import { LOCAL_CURRENCY } from '../lib/currencyTotals.js'
 import FormSheet from './FormSheet.jsx'
+import { parseAmount } from '../lib/money.js'
 import FormError from './form/FormError.jsx'
 
 // Una fila por cuenta: lo que la app calculó, y al lado el campo para declarar
@@ -21,7 +22,7 @@ import FormError from './form/FormError.jsx'
 // hacía mal.
 function AccountRow({ account, value, onChange }) {
   const currency = account.currency ?? 'ARS'
-  const declaredValue = Number(String(value).replace(',', '.'))
+  const declaredValue = parseAmount(value)
   const filled = value !== '' && Number.isFinite(declaredValue) && declaredValue >= 0
   const decision = filled ? rowMovement(account.amount, declaredValue) : null
   const difference = filled ? declaredValue - account.amount : 0
@@ -170,7 +171,7 @@ function LiquidModal({ open, onClose, onSaved }) {
       isSavings: Boolean(row.is_savings),
       position: row.position ?? 0,
       current: row.amount,
-      declaredAmount: Number(raw.replace(',', '.')),
+      declaredAmount: parseAmount(raw),
     }))
     .filter((d) => Number.isFinite(d.declaredAmount) && d.declaredAmount >= 0)
 

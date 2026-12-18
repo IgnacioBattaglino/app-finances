@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { upsertValuation, getValuations } from '../lib/valuations.js'
 import { todayISO, formatUSD, formatDay } from '../lib/format.js'
 import FormSheet from './FormSheet.jsx'
+import { parseAmount } from '../lib/money.js'
 import CollapsedDateField from './form/CollapsedDateField.jsx'
 import FormError from './form/FormError.jsx'
 
@@ -45,7 +46,7 @@ function ValuationModal({ open, assets, latestValuations, onClose, onSaved }) {
   if (!open) return null
 
   const filled = assets.filter((a) => {
-    const v = Number(String(values[a.id] ?? '').replace(',', '.'))
+    const v = parseAmount(values[a.id])
     return v > 0
   })
 
@@ -57,7 +58,7 @@ function ValuationModal({ open, assets, latestValuations, onClose, onSaved }) {
     try {
       const saved = []
       for (const asset of filled) {
-        const valueUsd = Number(String(values[asset.id]).replace(',', '.'))
+        const valueUsd = parseAmount(values[asset.id])
         saved.push(await upsertValuation({ assetId: asset.id, date, valueUsd }))
       }
       onSaved(saved)

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { createPayment, updatePayment, deletePayment } from '../lib/debts.js'
 import { retroactiveReconciliation } from '../lib/liquid.js'
 import { todayISO, formatUSD, formatDayYear, toDecimalInput } from '../lib/format.js'
-import { round } from '../lib/money.js'
+import { round, parseAmount } from '../lib/money.js'
 import FormSheet from './FormSheet.jsx'
 import LiquidModal from './LiquidModal.jsx'
 import BinaryChoice from './form/BinaryChoice.jsx'
@@ -84,11 +84,11 @@ function DebtPaymentModal({
 
   if (!open) return null
 
-  const amount = editing ? Number(amountUsd.replace(',', '.')) : railAmountUsd
+  const amount = editing ? parseAmount(amountUsd) : railAmountUsd
   const affectsLiquid = origin === 'liquid'
   // Cuánto de este pago son intereses (0059): gasto, no capital. Opcional, y
   // nunca más que el pago — la base también lo rechaza.
-  const interest = interestUsd.trim() === '' ? 0 : Number(interestUsd.replace(',', '.'))
+  const interest = interestUsd.trim() === '' ? 0 : parseAmount(interestUsd)
   const interestTooHigh = interest > 0 && amount > 0 && interest > amount
 
   // Aviso no bloqueante: este pago cae en o antes de la última vez que se

@@ -11,6 +11,7 @@ import { retroactiveReconciliation, getReconciliationOf, deleteReconciliation } 
 import { todayISO, toDecimalInput, formatByCurrency, formatDayYear } from '../lib/format.js'
 import { isMovedMoney, isBalanceAdjustment } from '../lib/systemCategories.js'
 import FormSheet from './FormSheet.jsx'
+import { parseAmount } from '../lib/money.js'
 import LiquidModal from './LiquidModal.jsx'
 import BinaryChoice from './form/BinaryChoice.jsx'
 import CollapsedDateField from './form/CollapsedDateField.jsx'
@@ -417,7 +418,7 @@ function TransactionFormModal({
   }
 
   const kindCategories = categories.filter((cat) => cat.kind === kind && !cat.is_system)
-  const amountValue = Number(amount.replace(',', '.'))
+  const amountValue = parseAmount(amount)
   // La moneda sale de la cuenta elegida y se guarda en la fila (ver
   // transactionCurrency). Acá además se muestra: el símbolo del campo de monto
   // es lo que le dice al usuario en qué está cargando, sin agregar un selector
