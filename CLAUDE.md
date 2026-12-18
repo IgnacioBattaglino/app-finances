@@ -22,7 +22,7 @@ Actualizá esta sección cuando agregues o muevas un archivo importante. Es un �
 - **Formularios compartidos**: `components/FormSheet.jsx` (chrome del modal) · `components/form/{CollapsedDateField,BinaryChoice,Switch,FormError,MissingHint}.jsx` · `lib/errors.js` (qué parte de un error puede leer una persona: el único lugar que lo decide).
 - **App nativa iOS** (ver `docs/arquitectura-nativa.md`): `ios/EnCuenta.xcodeproj` (carpetas sincronizadas: un archivo nuevo entra solo al target) · `ios/EnCuenta/App/EnCuentaApp.swift` (arranque) · `ios/EnCuenta/Features/<pestaña>/` · `ios/EnCuenta/Core/{Backend,Offline,Design,Format}/`. Lo que falta en la base para la app: `docs/pendientes-base.md`.
 
-- **Documentación viva**: `docs/ESTADO.md` (dónde estamos hoy, una página) · `docs/mudanza-reglas.md` (la receta para mudar una regla de plata a la base) · `docs/decisiones/README.md` (formato y índice de decisiones; las nuevas van ahí) · `docs/ARCHITECTURE.md` y `docs/FUNCTIONAL.md` (modelo de datos y diseño funcional). Lo viejo está en `docs/archivo/`.
+- **Documentación viva**: `docs/ESTADO.md` (dónde estamos hoy, una página) · `docs/ROADMAP.md` (a dónde vamos, por fases) · `docs/protocolo-agentes.md` (quién implementa y quién revisa) · `docs/mudanza-reglas.md` (la receta para mudar una regla de plata a la base) · `docs/decisiones/README.md` (formato y índice de decisiones; las nuevas van ahí) · `docs/ARCHITECTURE.md` y `docs/FUNCTIONAL.md` (modelo de datos y diseño funcional). Lo viejo está en `docs/archivo/`.
 
 ## Cierre de sesión (obligatorio)
 - **Al empezar**: leé `docs/ESTADO.md` antes de tocar nada.
