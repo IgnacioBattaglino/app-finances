@@ -164,7 +164,7 @@ Un "reparto" no es un objeto independiente. Es un movimiento que nace cuando se 
 - Aportes y retiros a lo largo del tiempo.
 
 **Qué NO se puede mezclar**
-- **El ahorro no es disponible.** No está en el total de "Dinero disponible" ni en el conteo, y no se ofrece como origen de un gasto.
+- **El ahorro no es disponible.** No está en el total de "Dinero disponible" ni en el conteo, pero sí puede ser el origen de un gasto, un ingreso o un pago de deuda (desde la migración 0059): eso mueve «Ahorrado» al revés, así el balance y el disponible no cambian.
 - **No es una inversión**: no rinde, no cotiza y no tiene ganancia.
 - Ahorro en pesos y en dólares no se suman.
 - Un activo convertido no vuelve a aparecer entre los archivados de inversiones, porque contaría la misma plata dos veces.
@@ -174,7 +174,7 @@ Un "reparto" no es un objeto independiente. Es un movimiento que nace cuando se 
 ## 7. Inversiones
 
 ### Grupos de activo
-Son carpetas que la persona puede crear, renombrar, ordenar, archivar y borrar. Cada usuario arranca con **cinco grupos sembrados**, que son un punto de partida y se pueden cambiar:
+Son carpetas que la persona puede crear, renombrar, ordenar, archivar y borrar. Cada usuario arranca con **cuatro grupos sembrados**, que son un punto de partida y se pueden cambiar:
 
 | Grupo | Rinde por defecto | Suma al total |
 |---|---|---|
@@ -182,7 +182,6 @@ Son carpetas que la persona puede crear, renombrar, ordenar, archivar y borrar. 
 | CEDEARs | Sí | Sí |
 | Renta fija | Sí | Sí |
 | Fondos | Sí | Sí |
-| Efectivo USD | No (reserva de valor) | Sí |
 
 Cada **grupo** tiene:
 - nombre libre;
@@ -290,7 +289,7 @@ Hay dos formas, que son la misma cosa con distinto final.
 
 **Qué datos existen**
 - **Catálogo compartido de instrumentos:** es igual para todos los usuarios, porque un precio de mercado es público. Cada instrumento tiene símbolo, nombre, tipo (cripto, acción, ETF, bono, CEDEAR, obligación negociable o moneda), moneda en que cotiza (dólares o pesos) y si está activo.
-- **Precio diario de cada instrumento:** lo guarda un proceso automático todos los días a las 9:00 hora argentina. Hay carga histórica hacia atrás.
+- **Precio diario de cada instrumento:** lo guarda un proceso automático. Los documentos dicen una vez por día a las 9:00 hora argentina, pero en producción corre cada hora (verificado el 2026-10-08; falta decidir si es a propósito, ver `ESTADO.md`). Hay carga histórica hacia atrás.
 - **Fuentes:** Binance para cripto (con CoinGecko de respaldo), data912 para acciones, CEDEARs y bonos argentinos, y una API de dólar para el MEP.
 - **Cotización del dólar MEP:** una por día. Es la única conversión de moneda que usa la app.
 - **Precio en vivo:** para cripto se pide al abrir la pantalla y no se guarda.

@@ -1,4 +1,5 @@
 import { supabase } from './supabase.js'
+import { fetchAllPages } from './pagination.js'
 
 // Catálogo COMPARTIDO de activos cotizables (instruments / instrument_prices,
 // migración 0018; ver ADR-006). No lleva user_id: las mismas filas para todos,
@@ -34,17 +35,20 @@ export function instrumentKindLabel(kind) {
 // afuera solos por is_active = false — son un placeholder de lo que todavía no
 // tiene proveedor de precios, ofrecerlos sería prometer un precio que no llega.
 //
-// Son unas pocas decenas de filas: se traen enteras una vez y el buscador
-// filtra en memoria, sin una consulta por tecla.
-export async function getInstruments() {
-  const { data, error } = await supabase
-    .from('instruments')
-    .select('id, source, symbol, name, kind, currency')
-    .eq('is_active', true)
-    .neq('kind', CURRENCY_KIND)
-    .order('name')
-  if (error) throw error
-  return data
+// Hoy son unas pocas decenas de filas: se traen enteras una vez y el buscador
+// filtra en memoria, sin una consulta por tecla. Se pagina igual, porque
+// PostgREST corta en 1000 filas sin avisar y el catálogo va a crecer.
+export function getInstruments() {
+  return fetchAllPages((from, to) =>
+    supabase
+      .from('instruments')
+      .select('id, source, symbol, name, kind, currency')
+      .eq('is_active', true)
+      .neq('kind', CURRENCY_KIND)
+      .order('name')
+      .order('id')
+      .range(from, to),
+  )
 }
 
 // Un instrumento puntual, para mostrar a qué está enganchado un activo ya

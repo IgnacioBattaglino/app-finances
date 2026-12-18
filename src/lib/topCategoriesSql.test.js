@@ -142,6 +142,7 @@ describe.skipIf(!available)('0057: las categorías más usadas (SQL) vs topCateg
     psql(SCHEMA)
     psql(readFileSync('supabase/migrations/0057_top_categories.sql', 'utf8'))
     psql(readFileSync('supabase/migrations/0058_top_categories_until_today.sql', 'utf8'))
+    psql(readFileSync('supabase/migrations/0065_top_categories_local_today.sql', 'utf8'))
     psql(seedSql())
   })
 
@@ -188,6 +189,24 @@ describe.skipIf(!available)('0057: las categorías más usadas (SQL) vs topCateg
       'Sueldo',
       'Freelance',
     ])
+  })
+
+  it('0065: sin p_today, "hoy" es el de Buenos Aires y no el de UTC', () => {
+    const sueldo = CATEGORIES.find((c) => c.name === 'Sueldo').id
+    const freelance = CATEGORIES.find((c) => c.name === 'Freelance').id
+    const ba = `(now() at time zone 'America/Argentina/Buenos_Aires')::date`
+    const usesOf = (name) =>
+      Number(asUser(USER, `select uses from get_top_categories('income', 20) where name = '${name}';`).trim())
+    // El valor por omisión es lo que se arregló: que no vuelva a ser current_date.
+    expect(psql(`select pg_get_function_arguments('get_top_categories(text,int,date)'::regprocedure);`)).toContain('Buenos_Aires')
+    const before = { Sueldo: usesOf('Sueldo'), Freelance: usesOf('Freelance') }
+    // Uno de hoy en Buenos Aires (cuenta) y uno de mañana (no cuenta, aunque en
+    // UTC "mañana" pueda ser hoy).
+    psql(`insert into transactions values
+      ('${uid('f', 1)}', '${USER}', '${sueldo}', 'income', ${ba}),
+      ('${uid('f', 2)}', '${USER}', '${freelance}', 'income', ${ba} + 1);`)
+    expect(usesOf('Sueldo')).toBe(before.Sueldo + 1)
+    expect(usesOf('Freelance')).toBe(before.Freelance)
   })
 
   it('sin sesión (anon) no se puede ejecutar', () => {
